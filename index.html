@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jakkie | 현장과 코드</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="주 메뉴">
+        <a class="logo" href="#home">Jakkie<span>●</span></a
+        ><button
+          id="menu"
+          aria-controls="links"
+          aria-expanded="false"
+          aria-label="메뉴 열기 또는 닫기"
+        >
+          ☰
+        </button>
+        <div id="links">
+          <a href="#home">홈</a><a href="#about">소개</a
+          ><a href="#skills">기술</a><a href="#projects">프로젝트</a
+          ><a href="#contact">문의</a>
+        </div>
+        <button id="theme" aria-label="다크 모드" aria-pressed="false">
+          ◐
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section id="home">
+        <div>
+          <p class="eyebrow">JAKKIE / PORTFOLIO</p>
+          <h1>현장의 질문을<br /><em>코드로 풉니다.</em></h1>
+          <p>
+            안녕하세요, 경영지도사 Jakkie입니다.<br />구매·자재 업무에서 만난
+            문제를 바탕으로 AI와 웹 개발을 공부합니다.
+          </p>
+          <a class="primary" href="#projects">프로젝트 보기 ↘</a>
+          <a class="secondary" href="#contact">문의하기</a>
+        </div>
+        <figure aria-label="데이터 흐름을 나타낸 격자와 세 개의 곡선">
+          <svg viewBox="0 0 400 340" aria-hidden="true">
+            <defs>
+              <pattern
+                id="grid"
+                width="25"
+                height="25"
+                patternUnits="userSpaceOnUse"
+              >
+                <path d="M25 0H0V25" fill="none" stroke="#306050" />
+              </pattern>
+            </defs>
+            <rect width="400" height="340" fill="url(#grid)" />
+            <g fill="none" stroke="#b8ef81" stroke-width="3">
+              <path d="M0 270C90 270 70 95 180 130S310 240 400 65" />
+              <path
+                opacity=".65"
+                d="M0 287C90 287 75 115 180 150S310 260 400 85"
+              />
+              <path
+                opacity=".35"
+                d="M0 304C90 304 80 135 180 170S310 280 400 105"
+              />
+            </g>
+            <circle cx="180" cy="130" r="7" fill="#e8ffb8" />
+          </svg>
+          <figcaption>FIELD NOTES <span>현장 × 데이터</span></figcaption>
+        </figure>
+      </section>
+      <section id="about">
+        <p class="eyebrow">ABOUT</p>
+        <h2>저를 소개합니다</h2>
+        <article class="panel bio">
+          <img
+            src="images/profile.png"
+            width="80"
+            height="80"
+            alt="Jakkie의 GitHub 계정 프로필 이미지"
+          />
+          <div>
+            <h3>Jakkie · 경영지도사</h3>
+            <p>
+              제조 현장에서 구매와 자재 관리를 경험했습니다. 반복되는 업무를
+              작은 프로그램으로 개선하는 방법에 관심이 있습니다.
+            </p>
+          </div>
+        </article>
+      </section>
+      <section id="skills">
+        <p class="eyebrow">SKILLS</p>
+        <h2>공부하고 사용하는 기술</h2>
+        <ul class="tags">
+          <li>HTML · 문서 구조</li>
+          <li>CSS · 반응형 화면</li>
+          <li>JavaScript · 상호작용</li>
+          <li>Python · 데이터 처리</li>
+          <li>Git · 변경 이력 관리</li>
+        </ul>
+      </section>
+      <section id="projects">
+        <p class="eyebrow">PROJECTS</p>
+        <h2>GitHub 프로젝트</h2>
+        <label for="language">개발 언어</label>
+        <select id="language">
+          <option>전체</option>
+        </select>
+        <p id="status" role="status"></p>
+        <button id="retry" hidden>다시 시도</button>
+        <div id="cards"></div>
+      </section>
+      <section id="contact">
+        <p class="eyebrow">CONTACT</p>
+        <h2>문의하기</h2>
+        <p>
+          입력 형식을 확인하는 실습용 폼입니다. 이메일 전송 기능은 없습니다.
+        </p>
+        <form novalidate>
+          <label for="sender">이름</label
+          ><input
+            required
+            id="sender"
+            autocomplete="name"
+            aria-describedby="sender-error"
+          /><small id="sender-error"></small> <label for="email">이메일</label
+          ><input
+            required
+            type="email"
+            id="email"
+            autocomplete="email"
+            aria-describedby="email-error"
+          /><small id="email-error"></small> <label for="message">메시지</label
+          ><textarea
+            required
+            id="message"
+            rows="4"
+            aria-describedby="message-error"
+          ></textarea
+          ><small id="message-error"></small>
+          <button class="primary">입력 확인</button>
+          <p id="receipt" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      © 2026 Jakkie <a href="https://github.com/whlee5125740-afk">GitHub ↗</a>
+    </footer>
+    <button id="top" hidden aria-label="맨 위로">↑</button>
+  </body>
+</html>

@@ -33,7 +33,7 @@
       <section id="home">
         <div>
           <p class="eyebrow">JAKKIE / PORTFOLIO</p>
-          <h1>현장의 질문을<br /><em>코드로 풉니다.</em></h1>
+          <h1>현장의 질문을<br /><em id="headline">코드로 풉니다.</em></h1>
           <p>
             안녕하세요, 경영지도사 Jakkie입니다.<br />구매·자재 업무에서 만난
             문제를 바탕으로 AI와 웹 개발을 공부합니다.
@@ -103,10 +103,7 @@
       <section id="projects">
         <p class="eyebrow">PROJECTS</p>
         <h2>GitHub 프로젝트</h2>
-        <label for="language">개발 언어</label>
-        <select id="language">
-          <option>전체</option>
-        </select>
+        <div id="language" role="group" aria-label="개발 언어 필터"></div>
         <p id="status" role="status"></p>
         <button id="retry" hidden>다시 시도</button>
         <div id="cards"></div>
@@ -115,37 +112,37 @@
         <p class="eyebrow">CONTACT</p>
         <h2>문의하기</h2>
         <p>
-          입력 형식을 확인하는 실습용 폼입니다. 이메일 전송 기능은 없습니다.
+          보내기를 누르면 이름·이메일·메시지가 문의 처리를 위해 Formspree로 전송됩니다.
         </p>
-        <form novalidate>
+        <form novalidate data-endpoint="https://formspree.io/f/xdezeaeq">
           <label for="sender">이름</label
           ><input
             required
-            id="sender"
+            id="sender" name="name"
             autocomplete="name"
             aria-describedby="sender-error"
           /><small id="sender-error"></small> <label for="email">이메일</label
           ><input
             required
             type="email"
-            id="email"
+            id="email" name="email"
             autocomplete="email"
             aria-describedby="email-error"
           /><small id="email-error"></small> <label for="message">메시지</label
           ><textarea
             required
-            id="message"
+            id="message" name="message"
             rows="4"
             aria-describedby="message-error"
           ></textarea
           ><small id="message-error"></small>
-          <button class="primary">입력 확인</button>
+          <button class="primary">문의 보내기</button>
           <p id="receipt" role="status"></p>
         </form>
       </section>
     </main>
     <footer>
-      © 2026 Jakkie <a href="https://github.com/whlee5125740-afk">GitHub ↗</a>
+      © 2026 Jakkie <a href="portfolio-review.html">미션 복습·동료 평가</a> <a href="https://github.com/whlee5125740-afk">GitHub ↗</a>
     </footer>
     <button id="top" hidden aria-label="맨 위로">↑</button>
   </body>

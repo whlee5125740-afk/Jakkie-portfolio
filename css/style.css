@@ -281,3 +281,7 @@ footer {
     transition: none !important;
   }
 }
+
+#language:not([hidden]) { display:flex; flex-wrap:wrap; gap:.5rem; }
+#language button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+footer { flex-wrap:wrap; }

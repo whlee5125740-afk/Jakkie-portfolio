@@ -1,11 +1,13 @@
 :root {
   --bg: #f8f8f1;
   --ink: #183b32;
+  /* 제목과 조작 요소의 강조색 */
   --accent: #437444;
   --surface: #fffef8;
   --line: #cbd4c6;
   --head: #e7efdf;
   --error: #a12428;
+  /* 설치된 글꼴을 순서대로 사용해 외부 다운로드를 줄입니다. */
   --font: "Inter", "Noto Sans CJK KR", sans-serif;
   --gap: 1.25rem;
   color-scheme: light;

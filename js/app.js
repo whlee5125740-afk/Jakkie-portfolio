@@ -53,7 +53,7 @@ select("#top").addEventListener("click", () => window.scrollTo({ top: 0 }));
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
+      if (entry.intersectionRatio >= 0.2) {
         entry.target.classList.add("seen");
         observer.unobserve(entry.target);
       }
@@ -85,15 +85,17 @@ function renderProjects() {
   );
   const messages = {
     loading: "프로젝트 로딩 중…",
-    error: "프로젝트를 불러올 수 없습니다.",
+    error: state.errorMessage,
     success: visible.length
       ? "저장소 " + visible.length + "개"
       : "표시할 프로젝트가 없습니다.",
   };
   select("#status").textContent = messages[state.phase];
   select("#retry").hidden = state.phase !== "error";
-  select("#language").disabled =
-    state.phase !== "success" || !state.repos.length;
+  select("#language").hidden = state.phase !== "success" || !state.repos.length;
+  select("#language").querySelectorAll("button").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.value === state.language));
+  });
   select("#cards").innerHTML =
     state.phase === "success" ? visible.map(projectCard).join("") : "";
 }
@@ -119,15 +121,25 @@ async function loadProjects() {
       repos.map((repo) => repo.language || "언어 미지정"),
     );
     select("#language").replaceChildren(
-      ...["전체", ...languages].map((value) => new Option(value, value)),
+      ...["전체", ...languages].map((value) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.value = value;
+        button.textContent = value;
+        return button;
+      }),
     );
     state.phase = "success";
-  } catch {
+  } catch (error) {
+    state.errorMessage = ["403", "429"].includes(error.message)
+      ? "프로젝트를 불러올 수 없습니다. 접근 또는 호출이 제한되었습니다. 잠시 후 다시 시도해 주세요."
+      : "프로젝트를 불러올 수 없습니다. 연결 상태를 확인해 주세요.";
     state.phase = "error";
   }
   renderProjects();
 }
-select("#language").addEventListener("change", (event) => {
+select("#language").addEventListener("click", (event) => {
+  if (!event.target.matches("button")) return;
   state.language = event.target.value;
   renderProjects();
 });
@@ -151,12 +163,49 @@ fields.forEach((field) =>
     validate(field);
   }),
 );
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   fields.forEach(validate);
   const firstError = form.querySelector('[aria-invalid="true"]');
-  if (firstError) firstError.focus();
-  select("#receipt").textContent = firstError
-    ? ""
-    : "입력 확인이 완료되었습니다.";
+  const receipt = select("#receipt");
+  const button = form.querySelector("button");
+  if (button.disabled) return;
+  if (firstError) {
+    receipt.textContent = "";
+    firstError.focus();
+    return;
+  }
+  const endpoint = form.dataset.endpoint;
+  if (!endpoint) {
+    receipt.textContent = "문의 수신 설정을 준비 중입니다. 아직 전송되지 않았습니다.";
+    return;
+  }
+  const payload = new FormData(form);
+  button.disabled = true;
+  fields.forEach(field => field.readOnly = true);
+  receipt.textContent = "문의를 보내고 있습니다…";
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST", headers: { Accept: "application/json" }, body: payload,
+    });
+    if (!response.ok) throw new Error("접수 실패");
+    form.reset();
+    receipt.textContent = "문의가 접수되었습니다.";
+  } catch {
+    receipt.textContent = "접수를 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.";
+  } finally {
+    button.disabled = false;
+    fields.forEach(field => field.readOnly = false);
+  }
 });
+
+const headline = select("#headline");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const title = headline.textContent;
+  headline.parentElement.setAttribute("aria-label", "현장의 질문을 " + title);
+  let count = 0;
+  const timer = setInterval(() => {
+    headline.textContent = title.slice(0, ++count);
+    if (count >= title.length) clearInterval(timer);
+  }, 175);
+}

@@ -191,7 +191,7 @@ function initPortfolio() {
     receipt.textContent = "문의를 보내고 있습니다…";
     try {
       const response = await fetch(endpoint, {
-        method: "POST", headers: { Accept: "application/json" }, body: payload,
+        method: "POST", credentials: "omit", redirect: "error", headers: { Accept: "application/json" }, body: payload,
       });
       if (!response.ok) throw new Error("접수 실패");
       form.reset();

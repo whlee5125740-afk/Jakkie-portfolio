@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="ko">
   <head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self'; font-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.github.com https://formspree.io/f/xdezeaeq">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Jakkie | 현장과 코드</title>
-    <link rel="stylesheet" href="css/style.css?v=contact-3" />
-    <script defer src="js/app.js?v=contact-3"></script>
+    <link rel="stylesheet" href="css/style.css?v=security-5" />
+    <script defer src="js/app.js?v=security-5"></script>
   </head>
   <body>
     <header>
@@ -75,7 +77,7 @@
         <h2>저를 소개합니다</h2>
         <article class="panel bio">
           <img
-            src="images/profile.png"
+            src="images/profile.png" loading="lazy" decoding="async"
             width="80"
             height="80"
             alt="Jakkie의 GitHub 계정 프로필 이미지"
@@ -114,24 +116,24 @@
         <p>
           보내기를 누르면 이름·이메일·메시지가 문의 처리를 위해 Formspree로 전송됩니다.
         </p>
-        <form novalidate data-endpoint="https://formspree.io/f/xdezeaeq">
+        <form method="post" novalidate data-endpoint="https://formspree.io/f/xdezeaeq">
           <label for="sender">이름</label
           ><input
             required
-            id="sender" name="name"
+            maxlength="80" id="sender" name="name"
             autocomplete="name"
             aria-describedby="sender-error"
           /><small id="sender-error"></small> <label for="email">이메일</label
           ><input
             required
             type="email"
-            id="email" name="email"
+            maxlength="254" id="email" name="email"
             autocomplete="email"
             aria-describedby="email-error"
           /><small id="email-error"></small> <label for="message">메시지</label
           ><textarea
             required
-            id="message" name="message"
+            maxlength="4000" id="message" name="message"
             rows="4"
             aria-describedby="message-error"
           ></textarea
